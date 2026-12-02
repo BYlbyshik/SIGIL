@@ -58,3 +58,9 @@ SHA-256 of the signed v1.0.1 APK
 ```
 
 [Protocol tests](app/src/test/java/dev/sigil/android/core) · [Device tests](app/src/androidTest/java/dev/sigil/android) · [Third-party notices](docs/THIRD-PARTY-NOTICES.md)
+
+---
+
+🍪 If you enjoyed SIGIL and would like to buy me some cookies, you can send a little bitcoin my way.
+
+**BTC** `bc1qm43lfll2fm088jhnnaa37p48zxxc5dvuakzteu`
