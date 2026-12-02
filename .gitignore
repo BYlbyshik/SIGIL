@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.idea/
+artifacts/
+*.log
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.p12
+password.txt
+app/src/androidTest/assets/real-captures/
+__pycache__/
