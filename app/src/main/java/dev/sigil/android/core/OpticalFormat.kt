@@ -173,7 +173,7 @@ object OpticalFormat {
         checkInput(page.count == (page.totalBytes + capacity - 1) / capacity)
         checkInput(page.chunk.size == min(capacity, page.totalBytes - page.index * capacity))
     }
-    private fun mask(index: Int): Int {
+    internal fun mask(index: Int): Int {
         var x = (index + 1) * 0x45d9f3b
         x = (x xor (x ushr 16)) * 0x45d9f3b
         return (x xor (x ushr 16) xor 0xA7) and 255

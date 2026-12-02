@@ -24,6 +24,15 @@ A single homography describes a flat surface. On a curved display, all four mark
 
 When ordinary sampling fails, the reader estimates an initial deformation from the outer ring. It fits a smooth, eight-coefficient displacement field while keeping the four marker centers fixed, then refines a 17 × 17 mesh if needed. The image supplies the shared line endpoints and light areas that guide this fit. The recovered bits undergo the same integrity checks as a flat symbol.
 
+## Reading a bent print
+
+The four markers locate the symbol on the page. A crease or curl can still move the marks inside it by several cells. The reader first tries the ordinary perspective correction. If that fails on a still image, SIGIL 1.0.1 uses the printed pattern itself for a second measurement.
+
+- **Dots, diamonds and strokes.** The scanner finds the centers of individual marks. It estimates the local spacing and direction from nearby pairs, then assigns grid coordinates to marks that agree with their neighbors.
+- **Continuous linework.** The scanner measures how the repeating pattern shifts horizontally and vertically across the image. These two displacement fields guide the sampling positions back to the printed lines.
+
+The optical header helps align the recovered grid. A candidate still has to pass the normal packet checks. The stored-photo regression test checks the reconstructed envelope as well.
+
 ## Release verification
 
 SIGIL 1.0.0 passed 11 JVM tests and eight instrumented tests on a Pixel 11 running Android 17. The optical matrix covered 40 combinations across five styles, four grid sizes (49, 65, 81 and 97) and two output sizes (640 and 1024 px), each rotated by 23°. Separate cases covered perspective, lighting gradients, noise, small occlusions, focus rejection and malformed images. The UI test exercised creation, library storage, an incorrect password, a successful unlock and the camera screen.
@@ -36,6 +45,10 @@ The release run also decoded two photographs of codes displayed on a curved moni
 | WEAVE | 49 | 207 ms | 1 |
 
 Both recovered envelopes passed the CRC, bundle ID and SHA-256 checks. Optical results depend on the scene. Clipped markers, strong glare, blown highlights and motion blur can remove information the reader needs. Keeping all four markers in view and enough pixels across the fine linework matters especially for MAZE and WEAVE.
+
+### Printed sheets in version 1.0.1
+
+The Pixel 11 test replayed ten full-frame photographs of two prints under different bends, viewing angles and lighting. Version 1.0.0 recovered neither print from any of the ten photographs. Version 1.0.1 recovered the same verified message from all six views of the ASTER sheet and a second verified message from all four views of the MAZE sheet. Reading a stored photograph took 122–195 ms on the device. Both curved-monitor photographs also decoded in this release.
 
 ## Implementation references
 

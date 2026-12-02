@@ -50,6 +50,7 @@ internal object ElasticDecoder {
     }
 
     fun decode(image: Mat, deadline: Long): DecodedPage? {
+        OrnamentPhaseDecoder.decode(image, deadline)?.let { return it }
         val pixels = Pixels(ByteArray(1024 * 1024).also { image.get(0, 0, it) })
         val seed = ringSeed(image)
         for (grid in listOf(49, 65, 81, 97)) {

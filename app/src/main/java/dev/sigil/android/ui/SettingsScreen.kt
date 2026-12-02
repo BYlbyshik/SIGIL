@@ -98,7 +98,7 @@ import dev.sigil.android.visual.SymbolRenderer
         }
         Panel {
             SigilMark(Modifier.size(28.dp))
-            Text("SIGIL 1.0.0", style = MaterialTheme.typography.titleMedium)
+            Text("SIGIL ${dev.sigil.android.BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium)
             Text(tx("Собственные визуальные коды. Без аккаунта, сети и облачного хранения.\n\nКлавиатура: Ctrl+1…5 — разделы; Ctrl+O — импорт; Ctrl+Enter — сохранить код.\n\nОптический формат v1 · Контейнер v1\nOpenCV 4.13 · Reed–Solomon · AES-256-GCM · Argon2id · Ed25519", "Custom visual symbols. No account, network, or cloud storage.\n\nKeyboard: Ctrl+1…5 — navigation; Ctrl+O — import; Ctrl+Enter — save symbol.\n\nOptical format v1 · Envelope v1\nOpenCV 4.13 · Reed–Solomon · AES-256-GCM · Argon2id · Ed25519"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

@@ -121,18 +121,24 @@ class OpticalScanner {
     private data class Marker(val point: Point, val radius: Double, val score: Double)
     private fun detectMarkers(gray: Mat, adaptive: Boolean): List<Marker> {
         val contour = contourMarkers(gray, adaptive).toMutableList()
-        if (contour.size < 4 || adaptive) {
-            for (marker in radialMarkers(gray)) if (contour.none { hypot(it.point.x - marker.point.x, it.point.y - marker.point.y) < max(it.radius, marker.radius) }) contour += marker
+        fun merge(other: List<Marker>) {
+            for (marker in other) if (contour.none { hypot(it.point.x - marker.point.x, it.point.y - marker.point.y) < max(it.radius, marker.radius) }) contour += marker
         }
+        // A shadow may merge a single genuine contour with the page background.
+        // Recover it with local contrast before trying circular Hough candidates.
+        if (contour.size < 4) merge(contourMarkers(gray, !adaptive))
+        if (adaptive) merge(radialMarkers(gray))
         return contour.sortedByDescending { it.score + min(it.radius, gray.width() * .05) * .015 }.take(20)
     }
-    private fun radialContrast(gray: Mat, center: Point, radius: Double): Double {
+    private fun radialContrast(gray: Mat, center: Point, radius: Double, radiusY: Double = radius, angle: Double = 0.0): Double {
+        val ca = cos(angle); val sa = sin(angle)
         fun ring(scale: Double): Double {
             var sum = 0.0
             repeat(16) { i ->
                 val a = i * PI / 8
-                val x = (center.x + cos(a) * radius * scale).roundToInt()
-                val y = (center.y + sin(a) * radius * scale).roundToInt()
+                val u = cos(a) * radius * scale; val v = sin(a) * radiusY * scale
+                val x = (center.x + ca*u - sa*v).roundToInt()
+                val y = (center.y + sa*u + ca*v).roundToInt()
                 if (x !in 0 until gray.width() || y !in 0 until gray.height()) return 0.0
                 sum += gray.get(y, x)[0]
             }
@@ -188,7 +194,12 @@ class OpticalScanner {
                 val roundness = 4 * PI * area / (perimeter * perimeter)
                 if (roundness < 0.40) continue
                 val marker = Marker(center, radius, roundness - distance / radius)
-                if (radialContrast(gray, center, radius) < 30) continue
+                if (radialContrast(gray, center, radius) < 30) {
+                    if (contours[i].total() < 5) continue
+                    val samples = MatOfPoint2f(*contours[i].toArray())
+                    val ellipse = try { Imgproc.fitEllipse(samples) } finally { samples.release() }
+                    if (radialContrast(gray, center, ellipse.size.width/2, ellipse.size.height/2, ellipse.angle*PI/180) < 30) continue
+                }
                 if (found.none { hypot(it.point.x - center.x, it.point.y - center.y) < radius }) found += marker
             }
             return found.sortedByDescending { it.score + min(it.radius, gray.width() * .05) * .015 }.take(20)
@@ -292,7 +303,7 @@ class OpticalScanner {
                 }
             }
             if (elastic && System.nanoTime() < deadline) {
-                val page = ElasticDecoder.decode(gray, deadline)
+                val page = DotGridDecoder.decode(gray, deadline) ?: ElasticDecoder.decode(gray, deadline)
                 if (page != null) { preferred = Triple(page.style, page.grid, page.correction); return page }
             }
             return null

@@ -17,7 +17,8 @@ if (!$Serial) {
 }
 $sigilModel = & $sigilAdb -s $Serial shell getprop ro.product.model
 if ($LASTEXITCODE -ne 0 -or "$sigilModel".Trim() -ne 'Pixel 11') { throw 'Целевое устройство должно быть Pixel 11.' }
-& $sigilAdb -s $Serial install -r (Join-Path $PSScriptRoot 'artifacts\SIGIL-1.0.0.apk')
+$sigilVersion = [regex]::Match((Get-Content (Join-Path $PSScriptRoot 'app/build.gradle.kts') -Raw), 'versionName\s*=\s*"([\d.]+)"').Groups[1].Value
+& $sigilAdb -s $Serial install -r (Join-Path $PSScriptRoot "artifacts/SIGIL-$sigilVersion.apk")
 if ($LASTEXITCODE -ne 0) { throw 'Установка SIGIL завершилась ошибкой.' }
 & $sigilAdb -s $Serial shell pm grant dev.sigil.android android.permission.CAMERA
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось разрешить камеру для проверки SIGIL.' }

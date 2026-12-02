@@ -1,18 +1,23 @@
-# SIGIL
+![SIGIL — Messages in ornament.](docs/media/cover.png)
 
 SIGIL turns a short message into a geometric ornament you can print, share, and read with an Android camera. The image carries the whole message. Anyone with SIGIL can read its public text, and a recipient with the password can open a private layer. Creation, scanning, and decryption all work offline.
 
-**[Download the Android APK](https://github.com/BYlbyshik/SIGIL/releases/download/v1.0.0/SIGIL-1.0.0.apk)** · [Release notes](https://github.com/BYlbyshik/SIGIL/releases/tag/v1.0.0) · [Try a sample](#try-a-sample) · [Build from source](#build-from-source)
-
-![Five renderings of a SIGIL message, from discrete marks to continuous line patterns.](docs/media/gallery.png)
+**[Download the Android APK](https://github.com/BYlbyshik/SIGIL/releases/download/v1.0.1/SIGIL-1.0.1.apk)** · [Release notes](https://github.com/BYlbyshik/SIGIL/releases/latest) · [Try a sample](#try-a-sample) · [Build from source](#build-from-source)
 
 ## Try a sample
 
-Install **SIGIL 1.0.0** on a 64-bit ARM phone running Android 8.0 or later. Each link below opens a full-resolution PNG carrying the same public and private demo text.
+Install SIGIL on a 64-bit ARM phone running Android 8.0 or later. Each link below opens a full-resolution PNG carrying the same public and private demo text.
 
 | [ASTER](examples/demo-aster-1.png) | [PRISM](examples/demo-prism-1.png) | [FLOW](examples/demo-flow-1.png) | [MAZE](examples/demo-maze-1.png) | [WEAVE](examples/demo-weave-1.png) |
 | :---: | :---: | :---: | :---: | :---: |
 | A field of dots | Diamond facets | Short strokes | Interlocking curves | Angular paths |
+
+<details>
+<summary>Explore all five patterns</summary>
+
+![Enlarged details of ASTER, PRISM, FLOW, MAZE and WEAVE.](docs/media/gallery.png)
+
+</details>
 
 1. Open a sample on a second screen. In SIGIL, choose **Scan** and keep all four circular markers in view. If the image is already on your phone, choose **Open image or file**.
 2. The scanner finds the markers and waits for a sharp, steady frame. Once it reads the symbol, the public message appears.
@@ -28,7 +33,7 @@ Choose **Save sigil** to keep a copy in your on-device library. **Share** sends 
 
 The public message and author tag travel alongside the encrypted private layer. SIGIL derives a key from the password with Argon2id and encrypts the private content using AES-256-GCM. The public fields are authenticated alongside the ciphertext. Authors can optionally sign a message with Ed25519. To verify who signed it, compare the displayed key fingerprint with the author through a trusted channel. [Envelope and optical format](docs/FORMAT.md)
 
-The four circular markers let the scanner locate the image and correct perspective. With MAZE and WEAVE, the **direction of each line** carries data. A second alignment pass compensates for curved displays when the first read fails. Reed–Solomon correction recovers damaged symbols, and the decoder checks the reconstructed data before displaying the message. [Scanner design](docs/SCANNER.md)
+The four circular markers help the scanner locate the image and correct perspective. On a bent sheet of paper, the reader follows the local spacing of the dots or lines as it moves across the print. With MAZE and WEAVE, the **direction of each line** carries data. Reed–Solomon correction recovers damaged symbols, and the decoder checks the reconstructed data before displaying the message. [Scanner design](docs/SCANNER.md)
 
 ## Build from source
 
@@ -42,12 +47,14 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. On Wind
 
 ## Release verification
 
-Version 1.0.0 passed **11 unit tests** and **8 device tests** on a Pixel 11 running Android 17. The optical checks covered all five styles across **40 combinations of style, grid density, and resolution** with rotated images. Two photographs of a curved monitor exercised MAZE and WEAVE. The interface test created and saved a message, rejected an incorrect password, and recovered the original private text with the correct password.
+Version 1.0.1 recovered the message from **10 of 10 photographs of bent prints** on a Pixel 11 running Android 17. The set contains six views of one ASTER print and four views of one MAZE print. Version 1.0.0 read none of the same photographs. Decoding a stored photograph took 122–195 ms on this device, excluding camera focus and capture.
 
-SHA-256 of the signed v1.0.0 APK
+The release passed **11 unit tests and 9 device tests**. The checks included all five styles across 40 combinations of style, grid density, and resolution, two photographs of a curved monitor, and creating, saving, and unlocking a private message.
+
+SHA-256 of the signed v1.0.1 APK
 
 ```text
-2ce16ab685582dbb2068393bdc636bf32b4d0b34abef74f3331766795b76989c
+297661e40097b6a12aaa4f45ad1bb4d7e330a5ec35e4bbaee8b8edbc0f641288
 ```
 
 [Protocol tests](app/src/test/java/dev/sigil/android/core) · [Device tests](app/src/androidTest/java/dev/sigil/android) · [Third-party notices](docs/THIRD-PARTY-NOTICES.md)

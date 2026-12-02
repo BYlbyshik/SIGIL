@@ -3,6 +3,7 @@ import csv
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import zipfile
@@ -12,9 +13,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--installed-sha256", required=True, help="Hash verified against the APK pulled from the Pixel")
 arguments = parser.parse_args()
 artifacts = root / "artifacts"
-apk = artifacts / "SIGIL-1.0.0.apk"
-sha = hashlib.sha256(apk.read_bytes()).hexdigest()
 badging = (artifacts / "release-package.txt").read_text(encoding="utf-8-sig")
+package = re.search(r"^package: name='dev\.sigil\.android' versionCode='(\d+)' versionName='([\d.]+)'", badging, re.M)
+assert package, "Missing Android package metadata"
+version_code, version = package.groups()
+apk = artifacts / f"SIGIL-{version}.apk"
+sha = hashlib.sha256(apk.read_bytes()).hexdigest()
 manifest = (artifacts / "release-manifest.txt").read_text(encoding="utf-8-sig")
 assert "application-debuggable" not in badging
 assert "android.permission.INTERNET" not in badging
@@ -40,7 +44,8 @@ for name in artifacts.glob("TEST-*.xml"):
     unit_tests += int(suite.attrib["tests"])
 assert unit_tests == 11
 log = (artifacts / "release-device-tests.log").read_text(encoding="utf-8-sig")
-assert "OK (8 tests)" in log and "FAILURES!!!" not in log
+passed = re.search(r"OK \((\d+) tests\)", log)
+assert passed and int(passed[1]) >= 8 and "FAILURES!!!" not in log
 with (artifacts / "verification/real-captures.csv").open(encoding="utf-8-sig", newline="") as stream:
     captures = list(csv.DictReader(stream))
 assert len(captures) == 2
@@ -49,11 +54,11 @@ with (artifacts / "verification/optical-matrix.csv").open(encoding="utf-8-sig", 
 assert len(matrix) == 40 and all(r["decoded"] == "true" for r in matrix)
 
 report = {
-    "application": "SIGIL", "version": "1.0.0", "versionCode": 2,
+    "application": "SIGIL", "version": version, "versionCode": int(version_code),
     "apk": apk.name, "bytes": apk.stat().st_size, "sha256": sha,
     "debuggable": False, "backup": False, "internetPermission": False,
     "testCodeAndFixturesInApk": False, "abi": "arm64-v8a",
-    "unitTestsPassed": unit_tests, "deviceTestsPassed": 8,
+    "unitTestsPassed": unit_tests, "deviceTestsPassed": int(passed[1]),
     "rotationResolutionCasesPassed": len(matrix), "realPhotographs": captures,
     "testedDevice": "Pixel 11 / Android 17", "testPackagesRemoved": True,
     "signatureVerified": True, "zipAlignment16KiBVerified": True,
@@ -64,7 +69,7 @@ assert report["installedApkHashVerified"] == sha
 (artifacts / "release-checks.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 (artifacts / "apk.sha256").write_text(f"{sha}  {apk.name}\n", encoding="ascii")
 
-source_zip = artifacts / "SIGIL-1.0.0-source.zip"
+source_zip = artifacts / f"SIGIL-{version}-source.zip"
 allowed_directories = {"app", "gradle", "docs", "examples", "tools"}
 excluded_directories = {"build", ".gradle", ".kotlin", "__pycache__", ".git", ".idea", "real-captures"}
 excluded_suffixes = {".apk", ".idsig", ".jks", ".keystore", ".p12", ".log", ".pyc"}
