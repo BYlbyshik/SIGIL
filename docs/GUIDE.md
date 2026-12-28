@@ -6,9 +6,9 @@ SIGIL turns text into a visual pattern that you can scan with a camera or import
 
 ## Install
 
-Download the signed APK from the [1.0.1 release](https://github.com/BYlbyshik/SIGIL/releases/tag/v1.0.1). It supports Android 8.0 and later on 64-bit ARM devices (`arm64-v8a`). Updates preserve the library on the phone.
+Download the signed APK from the [1.0.2 release](https://github.com/BYlbyshik/SIGIL/releases/tag/v1.0.2). It supports Android 8.0 and later on 64-bit ARM devices (`arm64-v8a`). Updates preserve the library on the phone.
 
-A local release build produces `artifacts/SIGIL-1.0.1.apk`. Debugging is disabled in this APK. Version 1.0.1 leaves R8 off for compatibility with Android 17 instrumentation tests. The test code ships in a separate test APK.
+A local release build produces `artifacts/SIGIL-1.0.2.apk`. Debugging is disabled in this APK. Version 1.0.2 leaves R8 off for compatibility with Android 17 instrumentation tests. The test code ships in a separate test APK.
 
 ### Install on a Pixel 11 from Windows
 

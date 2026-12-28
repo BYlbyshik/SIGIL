@@ -2,7 +2,7 @@
 
 SIGIL turns a short message into a geometric ornament you can print, share, and read with an Android camera. The image carries the whole message. Anyone with SIGIL can read its public text, and a recipient with the password can open a private layer. Creation, scanning, and decryption all work offline.
 
-**[Download the Android APK](https://github.com/BYlbyshik/SIGIL/releases/download/v1.0.1/SIGIL-1.0.1.apk)** · [Release notes](https://github.com/BYlbyshik/SIGIL/releases/latest) · [Try a sample](#try-a-sample) · [User and developer guide](docs/GUIDE.md) · [Build from source](#build-from-source)
+**[Download the Android APK](https://github.com/BYlbyshik/SIGIL/releases/download/v1.0.2/SIGIL-1.0.2.apk)** · [Release notes](https://github.com/BYlbyshik/SIGIL/releases/latest) · [Try a sample](#try-a-sample) · [User and developer guide](docs/GUIDE.md) · [Build from source](#build-from-source)
 
 ## Try a sample
 
@@ -51,10 +51,10 @@ Version 1.0.1 recovered the message from **10 of 10 photographs of bent prints**
 
 The release passed **11 unit tests and 9 device tests**. The checks included all five styles across 40 combinations of style, grid density, and resolution, two photographs of a curved monitor, and creating, saving, and unlocking a private message.
 
-SHA-256 of the signed v1.0.1 APK
+SHA-256 of the signed v1.0.2 APK
 
 ```text
-297661e40097b6a12aaa4f45ad1bb4d7e330a5ec35e4bbaee8b8edbc0f641288
+157471a549cedeab640cf9a451cf383e5d33d6800cee030bbcee4e7d8da5558b
 ```
 
 [Protocol tests](app/src/test/java/dev/sigil/android/core) · [Device tests](app/src/androidTest/java/dev/sigil/android) · [Third-party notices](docs/THIRD-PARTY-NOTICES.md)
