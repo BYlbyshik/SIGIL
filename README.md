@@ -2,7 +2,7 @@
 
 SIGIL turns a short message into a geometric ornament you can print, share, and read with an Android camera. The image carries the whole message. Anyone with SIGIL can read its public text, and a recipient with the password can open a private layer. Creation, scanning, and decryption all work offline.
 
-**[Download the Android APK](https://github.com/BYlbyshik/SIGIL/releases/download/v1.0.1/SIGIL-1.0.1.apk)** · [Release notes](https://github.com/BYlbyshik/SIGIL/releases/latest) · [Try a sample](#try-a-sample) · [Build from source](#build-from-source)
+**[Download the Android APK](https://github.com/BYlbyshik/SIGIL/releases/download/v1.0.1/SIGIL-1.0.1.apk)** · [Release notes](https://github.com/BYlbyshik/SIGIL/releases/latest) · [Try a sample](#try-a-sample) · [User and developer guide](docs/GUIDE.md) · [Build from source](#build-from-source)
 
 ## Try a sample
 
